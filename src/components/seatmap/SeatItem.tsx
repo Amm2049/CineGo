@@ -44,7 +44,7 @@ export default function SeatItem({ seat, isSelected, onToggle, disabled }: SeatI
       title={title}
       aria-label={title}
       aria-pressed={isSelected}
-      className={`relative w-7 h-7 sm:w-9 sm:h-9 rounded-t-xl rounded-b-md border text-[11px] font-bold flex items-center justify-center transition-all duration-200 ${bgClass}`}
+      className={`relative w-6 h-6 min-[400px]:w-7 min-[400px]:h-7 sm:w-9 sm:h-9 rounded-t-lg sm:rounded-t-xl rounded-b-md border text-[11px] font-bold flex items-center justify-center transition-all duration-200 ${bgClass}`}
     >
       <span>{seat.seatNum}</span>
     </button>

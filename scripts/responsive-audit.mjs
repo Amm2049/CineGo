@@ -80,7 +80,7 @@ all.push(...(await audit(pub, "public", ["/", "/movies", ...(movieHref ? [movieH
 
 // Customer
 const cust = await browser.newContext();
-const email = `responsive-${Date.now()}@test.local`;
+const email = process.env.AUDIT_EMAIL ?? `responsive-${Date.now()}@test.local`; // AUDIT_EMAIL: reuse a customer (password123) that has a ticket
 await cust.request.post(`${BASE}/api/auth/register`, { data: { email, password: "password123" } });
 const cp = await cust.newPage();
 await login(cp, email, "password123");
