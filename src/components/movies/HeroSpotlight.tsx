@@ -82,13 +82,13 @@ export default function HeroSpotlight({ movies }: HeroSpotlightProps) {
           </h1>
 
           {/* Metadata Row */}
-          <div className="flex items-center gap-4 text-xs font-semibold text-[#c7d2fe]">
-            <span>{formatDuration(current.duration)}</span>
-            <span>•</span>
+          <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1 text-xs font-semibold text-[#c7d2fe]">
+            <span className="whitespace-nowrap">{formatDuration(current.duration)}</span>
+            <span aria-hidden>•</span>
             <span>{current.genres.join(" / ")}</span>
-            <span>•</span>
+            <span aria-hidden>•</span>
             {current.opensLabel ? (
-              <span className="text-amber-300 font-bold">Opens {current.opensLabel}</span>
+              <span className="whitespace-nowrap text-amber-300 font-bold">Opens {current.opensLabel}</span>
             ) : (
               <span className="text-emerald-400 font-bold">Now Showing</span>
             )}

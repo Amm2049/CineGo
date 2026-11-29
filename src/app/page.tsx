@@ -69,7 +69,7 @@ export default async function HomePage() {
             <Link
               href="/movies?tab=now-showing"
               prefetch={false}
-              className="text-xs font-bold text-[#c7d2fe] hover:text-white flex items-center gap-1 group transition-colors"
+              className="shrink-0 whitespace-nowrap text-xs font-bold text-[#c7d2fe] hover:text-white flex items-center gap-1 group transition-colors"
             >
               <span>View All Movies</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
@@ -109,7 +109,7 @@ export default async function HomePage() {
 
         {/* ── Section 2: Upcoming Releases Preview (5 Cards) ── */}
         <section className="space-y-6">
-          <div className="flex items-end justify-between border-b border-white/10 pb-4">
+          <div className="flex items-end justify-between gap-4 border-b border-white/10 pb-4">
             <div>
               <div className="inline-flex items-center gap-2 text-[11px] uppercase font-bold tracking-widest text-amber-300">
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
@@ -122,7 +122,7 @@ export default async function HomePage() {
             <Link
               href="/movies?tab=upcoming"
               prefetch={false}
-              className="text-xs font-bold text-[#c7d2fe] hover:text-white flex items-center gap-1 group transition-colors"
+              className="shrink-0 whitespace-nowrap text-xs font-bold text-[#c7d2fe] hover:text-white flex items-center gap-1 group transition-colors"
             >
               <span>Explore All Upcoming</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>

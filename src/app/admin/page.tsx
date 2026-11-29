@@ -123,7 +123,7 @@ export default async function AdminDashboardPage() {
               <tbody className="divide-y divide-white/5 text-zinc-200">
                 {stats.recentPayments.map((p) => (
                   <tr key={p.id}>
-                    <td className="py-2">{formatCinemaDateTime(p.paidAt)}</td>
+                    <td className="py-2 pr-3 whitespace-nowrap">{formatCinemaDateTime(p.paidAt)}</td>
                     <td className="py-2">{p.email}</td>
                     <td className="py-2">{p.movieTitle}</td>
                     <td className="py-2">{p.seats}</td>

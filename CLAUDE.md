@@ -27,7 +27,8 @@ Specs live in `CiniGo_Scope.md` (requirements, FR-xx) and `CiniGo_Phase_Plan.md`
 ## Navbar / layout
 - The root layout reads the session on the server (`getServerSession`) and passes it to `SessionProvider`, so the navbar's first paint is already logged-in/out correctly. Without it, every reload drew the logged-out bar, then re-drew it after `/api/auth/session` (links popped in, the pill jumped). This makes every page dynamic; that is intended.
 - After a successful login, navigate with `window.location.assign()`, not `router.push()` + `router.refresh()`: the client router keeps links prefetched while logged out (a showtime's `/checkout` → redirect to `/login`) and push replays that stale redirect, so the user stays on /login (caught by `e2e/showtimes.spec.ts`).
-- Desktop navbar is a `1fr | auto | 1fr` grid so the link pill stays centred whatever the right side holds.
+- Desktop navbar (lg, 1024px+) is a `1fr | auto | 1fr` grid so the link pill stays centred whatever the right side holds. Below lg the links move into a menu button (`#mobile-menu`); below sm Sign In / Sign Out move into it too (2026-11-29, `feature/responsive-ui`). Add new nav links to BOTH the pill and `menuLinks` in `Navbar.tsx`.
+- Responsive check: `npm run audit:responsive` (dev server running) opens every page at 320–1920px as guest, customer and admin, lists anything wider than the screen, and saves screenshots to `test-results/responsive/`. `e2e/responsive.spec.ts` guards public pages + the logged-in navbar at 320/375/768. Wide admin tables scroll sideways on purpose (`overflow-x-auto` + `min-w-`); the seat map does too at 320px.
 - Tab icon = `src/app/icon.svg` (no `favicon.ico`).
 
 ## Browsing → booking (Phase 10)

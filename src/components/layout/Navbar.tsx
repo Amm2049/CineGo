@@ -3,7 +3,9 @@
 
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { homePathForRole, isCustomer } from "@/lib/roles";
 
@@ -16,6 +18,32 @@ export default function Navbar() {
   // Customers open their profile; admin/staff accounts open their work area (also the only way in on phones)
   const accountHref = customer ? "/profile" : homePathForRole(session?.user?.role);
 
+  // Below lg the link pill doesn't fit: the links (and Sign In / Sign Out on phones) move into a menu
+  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    // Navigated (back button, link inside a page): close the menu
+    setMenuPath(pathname);
+    setMenuOpen(false);
+  }
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const menuLinks = [
+    { href: "/movies", label: "Movies", show: true },
+    { href: "/experiences", label: "Experiences", show: true },
+    { href: "/tickets", label: "My Tickets", show: !!session && customer },
+    { href: "/admin", label: "Admin", show: isAdmin, staffArea: true },
+    { href: "/admin/scanner", label: "Scanner", show: isStaff, staffArea: true },
+  ].filter((l) => l.show);
+
   const displayName =
     session?.user?.name ||
     (session?.user?.email ? session.user.email.split("@")[0] : "Account");
@@ -23,10 +51,10 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#2500f0]/35 bg-[#040412]/85 backdrop-blur-2xl shadow-xl shadow-[#2500f0]/10">
       {/* Three columns on desktop (1fr | auto | 1fr) keep the link pill centred whatever the right side holds */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4 md:grid md:grid-cols-[1fr_auto_1fr]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         {/* Brand Identity */}
-        <Link href="/" className="flex items-center gap-3 group justify-self-start">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2500f0] to-[#12008a] p-[1px] shadow-lg shadow-[#2500f0]/60 group-hover:shadow-[#2500f0] transition-all duration-300">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3 group justify-self-start">
+          <div className="shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-[#2500f0] to-[#12008a] p-[1px] shadow-lg shadow-[#2500f0]/60 group-hover:shadow-[#2500f0] transition-all duration-300">
             <div className="w-full h-full bg-[#070822] rounded-[11px] flex items-center justify-center border-t border-white/30">
               <span className="text-xl">🎬</span>
             </div>
@@ -45,7 +73,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1.5 bg-[#090b2c]/85 border border-[#2500f0]/35 rounded-full px-4 py-1.5 backdrop-blur-md shadow-inner">
+        <nav className="hidden lg:flex items-center gap-1.5 bg-[#090b2c]/85 border border-[#2500f0]/35 rounded-full px-4 py-1.5 backdrop-blur-md shadow-inner">
           <Link
             href="/movies"
             prefetch={false}
@@ -113,7 +141,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => signOut({ callbackUrl: "/" })}
-                className="whitespace-nowrap text-xs font-semibold text-zinc-300 hover:text-white px-2.5 sm:px-3.5 py-2 rounded-xl border border-white/10 hover:border-white/25 hover:bg-white/[0.06] transition-all"
+                className="hidden sm:block whitespace-nowrap text-xs font-semibold text-zinc-300 hover:text-white px-3.5 py-2 rounded-xl border border-white/10 hover:border-white/25 hover:bg-white/[0.06] transition-all"
               >
                 Sign Out
               </button>
@@ -122,23 +150,91 @@ export default function Navbar() {
             <>
               <Link
                 href="/login"
-                className="text-xs font-semibold text-[#e2e8f0] hover:text-white px-3.5 py-2 rounded-xl hover:bg-white/[0.08] transition-all"
+                className="hidden sm:block whitespace-nowrap text-xs font-semibold text-[#e2e8f0] hover:text-white px-3.5 py-2 rounded-xl hover:bg-white/[0.08] transition-all"
               >
                 Sign In
               </Link>
               <Link
                 href="/register"
-                className="btn-cobalt text-xs font-bold px-4 sm:px-5 py-2.5 rounded-xl flex items-center gap-2 tracking-wide"
+                className="btn-cobalt whitespace-nowrap text-xs font-bold px-3 sm:px-5 py-2.5 rounded-xl flex items-center gap-2 tracking-wide"
               >
                 <span>Get Started</span>
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="hidden min-[360px]:block w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </Link>
             </>
           )}
+
+          {/* Menu button (below lg) */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="lg:hidden flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-zinc-200 hover:border-white/25 hover:bg-white/[0.06] transition-all"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
+              {menuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 6l12 12M18 6L6 18" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
+
+      {/* Phone / tablet menu */}
+      {menuOpen && (
+        <nav id="mobile-menu" aria-label="Main" className="lg:hidden border-t border-[#2500f0]/25 bg-[#040412]/95">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-1">
+            {menuLinks.map((l) => {
+              const active = pathname === l.href;
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  prefetch={l.staffArea || l.href === "/tickets" ? undefined : false}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+                    l.staffArea
+                      ? "text-amber-300 hover:bg-amber-500/10"
+                      : active
+                        ? "bg-white/[0.08] text-white"
+                        : "text-[#e2e8f0] hover:bg-white/[0.06]"
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              );
+            })}
+            {!isLoading && (
+              <div className="sm:hidden mt-1 border-t border-white/10 pt-2">
+                {session ? (
+                  <button
+                    type="button"
+                    onClick={() => signOut({ callbackUrl: "/" })}
+                    className="w-full rounded-xl px-4 py-3 text-left text-sm font-semibold text-zinc-300 hover:bg-white/[0.06]"
+                  >
+                    Sign Out
+                  </button>
+                ) : (
+                  <Link
+                    href="/login"
+                    onClick={() => setMenuOpen(false)}
+                    className="block rounded-xl px-4 py-3 text-sm font-semibold text-[#e2e8f0] hover:bg-white/[0.06]"
+                  >
+                    Sign In
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
