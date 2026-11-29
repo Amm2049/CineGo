@@ -15,7 +15,7 @@ async function expectNoHorizontalScroll(page: Page, what: string) {
       culprit: el ? `<${el.tagName.toLowerCase()} class="${String(el.getAttribute("class")).slice(0, 80)}">${(el.textContent ?? "").trim().slice(0, 30)}` : "none",
     };
   });
-  expect(scroll, `${what} is ${scroll}px wide in a ${vw}px window; widest: ${culprit}`).toBeLessThanOrEqual(vw);
+  expect.soft(scroll, `${what} is ${scroll}px wide in a ${vw}px window; widest: ${culprit}`).toBeLessThanOrEqual(vw);
 }
 
 test("public pages fit phone and tablet widths", async ({ page }) => {

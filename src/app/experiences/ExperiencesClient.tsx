@@ -160,11 +160,11 @@ export default function ExperiencesClient() {
       {/* Category Tabs & Search Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-[#2500f0]/20">
         {/* Navigation Filter Buttons */}
-        <div className="inline-flex p-1.5 rounded-2xl bg-[#070820] border border-[#2500f0]/40">
+        <div className="inline-flex flex-wrap justify-center max-w-full p-1 sm:p-1.5 rounded-2xl bg-[#070820] border border-[#2500f0]/40">
           <button
             type="button"
             onClick={() => setActiveTab("all")}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
               activeTab === "all"
                 ? "bg-[#2500f0] text-white shadow-[0_0_15px_rgba(37,0,240,0.6)]"
                 : "text-zinc-400 hover:text-white"
@@ -179,13 +179,13 @@ export default function ExperiencesClient() {
           <button
             type="button"
             onClick={() => setActiveTab("flagship")}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
               activeTab === "flagship"
                 ? "bg-[#2500f0] text-white shadow-[0_0_15px_rgba(37,0,240,0.6)]"
                 : "text-zinc-400 hover:text-white"
             }`}
           >
-            <span>🍿 At CineGo</span>
+            <span><span className="hidden sm:inline" aria-hidden>🍿 </span>At CineGo</span>
             <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-black/40 text-white/90">
               {AUDITORIUM_SPECS.filter((x) => x.category !== "global").length}
             </span>
@@ -194,13 +194,13 @@ export default function ExperiencesClient() {
           <button
             type="button"
             onClick={() => setActiveTab("global")}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
               activeTab === "global"
                 ? "bg-[#2500f0] text-white shadow-[0_0_15px_rgba(37,0,240,0.6)]"
                 : "text-zinc-400 hover:text-white"
             }`}
           >
-            <span>🌐 Elsewhere</span>
+            <span><span className="hidden sm:inline" aria-hidden>🌐 </span>Elsewhere</span>
             <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-black/40 text-white/90">
               {AUDITORIUM_SPECS.filter((x) => x.category === "global").length}
             </span>
