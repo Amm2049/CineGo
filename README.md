@@ -1,10 +1,14 @@
 # 🎬 CineGo: Cinema Ticket Booking System
 
+[![CI](https://github.com/Amm2049/CineGo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Amm2049/CineGo/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://cinego-nu.vercel.app)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 CineGo is a full-stack web app for booking cinema tickets. Customers browse movies, pick a showtime, choose seats on a live seat map, pay with PromptPay, and get one QR ticket per seat. Staff scan the tickets at the door, and admins manage movies and showtimes.
 
 **Live demo:** https://cinego-nu.vercel.app (Stripe **test mode**, so no real money is charged)
 
-Built for the Software Engineering course at Rangsit University (RSU).
+Built for the Software Engineering course at Rangsit University (RSU) and taken through the **full software development life cycle**: requirements, planning and risk management, UML design, incremental development, a four-level test plan, deployment and a final report. See [Software Engineering Process](#-software-engineering-process).
 
 ![CineGo home page](docs/screenshots/home.jpg)
 
@@ -63,6 +67,53 @@ Built for the Software Engineering course at Rangsit University (RSU).
 | External APIs | TMDB (movies, trailers), Google Gemini (recommendations) |
 | Testing | Vitest + Testing Library (unit, integration), Playwright (end-to-end) |
 | CI/CD | GitHub Actions, Vercel (region `sin1`, Singapore) |
+
+---
+
+## 📐 Software Engineering Process
+
+CineGo is a software engineering project, not just an app. Each SDLC stage produced its own deliverable before or alongside the code.
+
+| SDLC stage | What was produced |
+|---|---|
+| **Requirements** | Stakeholder analysis and a Software Requirements Specification with **19 functional requirements** (FR-01 to FR-19), each with an ID that carries into testing |
+| **Planning** | **Incremental Development Model**: 10 phases, each ending in a verification checkpoint. Gantt chart planned at the start, then updated with real dates from the Git history |
+| **Risk management** | Risk register of **13 risks** scored probability × impact (1–5), with mitigations. Two risks (one developer, short timeline) came true and were managed by rescheduling |
+| **Design** | System architecture, ERD (13 tables), use case, class and sequence diagrams, and a structure chart |
+| **Implementation** | One Git branch per phase (`phase/phase1-setup` … `phase/phase10-testing`); change requests (such as one ticket per booking → one ticket per seat) handled as new increments |
+| **Testing** | Test plan at five levels with a **traceability matrix** linking every requirement to its test cases. All passed (see table below) |
+| **Deployment** | CI on GitHub Actions, preview and production on Vercel, separate production database, safe dry-run-first setup scripts |
+| **Documentation** | Final report (8 chapters), success indicators measured against targets, and a lessons-learned review |
+
+### Test results
+
+| Level | Tool | Tests | Result |
+|---|---|---|---|
+| Unit | Vitest | 90 | ✅ all passed |
+| Functional (end-to-end) | Playwright | 17 | ✅ all passed |
+| Concurrency | Script against real PostgreSQL | 17 checks | ✅ all passed (no seat sold twice) |
+| Integration | Vitest + PostgreSQL, fake Stripe/TMDB | 26 | ✅ all passed |
+| System | Manual, on the live website | 7 user journeys | ✅ all passed |
+
+### Design diagrams
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/diagrams/use-case-diagram.png"><img src="docs/diagrams/use-case-diagram.png" alt="Use case diagram"></a><br><sub><b>Use case diagram:</b> Guest, Customer, Staff, Admin and external systems</sub></td>
+    <td width="50%"><a href="docs/diagrams/system-architecture.png"><img src="docs/diagrams/system-architecture.png" alt="System architecture"></a><br><sub><b>System architecture:</b> Next.js on Vercel, Neon PostgreSQL, Stripe, TMDB, Gemini</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/diagrams/erd.png"><img src="docs/diagrams/erd.png" alt="Entity relationship diagram"></a><br><sub><b>ERD:</b> 13 tables, one ticket per booked seat</sub></td>
+    <td width="50%"><a href="docs/diagrams/class-diagram.png"><img src="docs/diagrams/class-diagram.png" alt="Class diagram"></a><br><sub><b>Class diagram:</b> roles, movies, showtimes, bookings, payments</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/diagrams/sequence-diagram.png"><img src="docs/diagrams/sequence-diagram.png" alt="Sequence diagram"></a><br><sub><b>Sequence diagram:</b> hold seats → pay with PromptPay → webhook issues tickets → staff scan at the door</sub></td>
+    <td width="50%"><a href="docs/diagrams/structure-chart.png"><img src="docs/diagrams/structure-chart.png" alt="Structure chart"></a><br><sub><b>Structure chart:</b> modules and how they call each other</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><a href="docs/diagrams/gantt-chart.png"><img src="docs/diagrams/gantt-chart.png" alt="Gantt chart"></a><br><sub><b>Gantt chart:</b> planning, 10 development phases, testing, deployment and documentation (Sept–Nov 2026)</sub></td>
+  </tr>
+</table>
 
 ---
 
@@ -168,16 +219,19 @@ The `phase/phase1-setup` … `phase/phase10-testing` branches keep the history o
 
 ---
 
-## 👥 Team
+## 👤 My Role
 
-| Member | Role |
-|---|---|
-| Grace | Project Manager, System Analyst, Business Analyst |
-| Billy | Developer |
-| Kimmy | Tester / QA |
+CineGo was a three-person team project for the course (team: Grace, Billy and Kimmy). I ([**Billy**](https://github.com/Amm2049)) carried the whole project from start to finish:
+
+- **Project management:** scope, phase plan, Gantt chart, risk register and progress tracking
+- **Analysis:** stakeholders, requirements (SRS with 19 FRs) and success indicators
+- **Design:** architecture, database (ERD) and all UML diagrams
+- **Development:** the full stack, from the database and APIs to the UI, payments and AI features
+- **Testing and QA:** the test plan, traceability matrix, and the unit, integration, concurrency, end-to-end and system tests
+- **Deployment and documentation:** CI/CD, production setup and the final report
 
 ---
 
 ## 📄 License
 
-MIT. Built for educational purposes at Rangsit University.
+[MIT](LICENSE). Built for educational purposes at Rangsit University.
